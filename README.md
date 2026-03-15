@@ -1,248 +1,220 @@
-# 📱 PRAKRIYA – Civic Issue Tracking & Engagement App
+# 📱 PRAKRIYA – Civic Issue Reporting & Management System
 
-## 🏛️ Overview
-
-**PRAKRIYA** is a multi-role Android application designed to improve civic engagement by enabling citizens to report, track, and monitor public infrastructure issues efficiently. The application bridges the communication gap between **citizens**, **administrative authorities**, and **municipal officials** through a structured digital workflow.
-
-The platform allows real-time reporting and resolution management of civic problems such as:
-
-* 🕳️ Potholes
-* 💡 Broken streetlights
-* 🗑️ Garbage accumulation
-* 🚧 Infrastructure damage
-* 📍 Local community issues
-
-Built using **Java**, **XML**, and **Firebase Firestore**, PRAKRIYA provides a scalable and cost-optimized system for smart city governance.
+![Android](https://img.shields.io/badge/Platform-Android-green)
+![Java](https://img.shields.io/badge/Language-Java-orange)
+![Firebase](https://img.shields.io/badge/Backend-Firebase-yellow)
+![Database](https://img.shields.io/badge/Database-Firestore-blue)
+![Status](https://img.shields.io/badge/Project-Academic-blueviolet)
 
 ---
 
-## 🎯 Problem Statement
+## 🏙️ Overview
 
-Traditional civic issue reporting systems suffer from:
+PRAKRIYA is an Android application designed to improve civic engagement by allowing citizens to report and track public infrastructure issues in their locality.
 
-* Lack of transparency
-* Delayed responses
-* Poor communication between citizens and authorities
-* Duplicate or fake complaints
-* No centralized tracking mechanism
+The platform connects citizens, administrators, and municipal authorities through a structured digital workflow to ensure efficient issue reporting and resolution.
 
-PRAKRIYA solves these challenges by introducing a **location-verified**, **role-based**, and **trackable digital reporting system**.
+Citizens can report issues such as:
+
+- Potholes  
+- Broken streetlights  
+- Garbage accumulation  
+- Infrastructure damage  
+- Local community issues  
+
+The system is built using Java, XML, and Firebase Firestore, providing a lightweight and scalable solution for civic issue management.
+
+---
+
+## 🎯 Objective
+
+Many traditional civic complaint systems suffer from:
+
+- Slow response times  
+- Lack of transparency  
+- Poor communication between citizens and authorities  
+- No centralized tracking system  
+
+PRAKRIYA addresses these issues by introducing a location-based digital reporting system with role-based management and issue tracking.
 
 ---
 
 ## 🚀 Key Features
 
-### 👤 Citizen/User Module
+### Citizen Module
 
-* Report civic issues with photos
-* Automatic geotagging using GPS
-* Issue category selection
-* Real-time issue tracking
-* Status updates and notifications
-* View previously submitted complaints
+- Report civic issues with images  
+- Automatic GPS-based location tagging  
+- Select issue categories  
+- Track complaint status  
+- View previously submitted complaints  
 
-### 🛡️ Administrator Module
+### Admin Module
 
-* Verify submitted issues
-* Location authenticity validation
-* Duplicate complaint detection
-* Approve or reject reports
-* Forward verified issues to authorities
+- Verify submitted issues  
+- Validate reported locations  
+- Detect duplicate complaints  
+- Approve or reject reports before forwarding  
 
-### 🏢 Authority Module
+### Authority Module
 
-* Receive verified civic issues
-* Update issue resolution status
-* Monitor assigned complaints
-* Manage resolution workflow
+- Receive verified complaints  
+- Update issue resolution progress  
+- Manage assigned civic problems  
 
 ---
 
 ## 🧠 Core Functional Concepts
 
-### 📍 Geotagging Verification
+### Location Verification
 
-The application extracts GPS metadata from uploaded images and compares it with user-entered location coordinates.
-
-* Distance calculated in meters
-* Helps detect fake or misleading reports
-* Improves reporting authenticity
+The system uses GPS coordinates extracted from uploaded images and compares them with the location entered by the user. This helps improve the authenticity of complaints and ensures accurate civic issue reporting.
 
 ---
 
-### 🧾 Duplicate Issue Detection
+### Duplicate Complaint Detection
 
-A smart matching algorithm identifies repeated reports using:
+To avoid repeated reports for the same issue, the system checks:
 
-* Issue category
-* Location coordinates
-* Proximity analysis
+- Issue category  
+- Geographic coordinates  
+- Proximity between complaints  
 
 This prevents redundant processing and improves administrative efficiency.
 
 ---
 
-### 💾 Cost-Optimized Image Storage
+### Image Handling
 
-Instead of Firebase Storage:
-
-* Images are converted into **Base64 encoded strings**
-* Stored directly inside Firebase Firestore
-* Decoded during retrieval
-
-✅ Reduces cloud storage costs
-✅ Simplifies infrastructure
+Images are converted into Base64 encoded strings and stored directly in Firebase Firestore. They are decoded during retrieval when displayed in the application. This simplifies storage management and reduces infrastructure complexity.
 
 ---
 
 ## 🏗️ System Architecture
 
-```
 Android Application (Java + XML)
-           │
-           ▼
-Role-Based Access Control
+
+↓
+
+Role-Based Access Control  
 (User / Admin / Authority)
-           │
-           ▼
-Firebase Firestore Database
-           │
-           ▼
-Geolocation & Verification Engine
-           │
-           ▼
-Issue Tracking & Resolution Workflow
-```
+
+↓
+
+Firebase Authentication
+
+↓
+
+Cloud Firestore Database
+
+↓
+
+Issue Verification & Management
+
+↓
+
+Issue Tracking and Resolution
 
 ---
 
 ## 🧑‍💻 Technology Stack
 
-| Category          | Technology              |
-| ----------------- | ----------------------- |
-| Platform          | Android                 |
-| Language          | Java                    |
-| UI Design         | XML                     |
-| Backend           | Firebase Firestore      |
-| Authentication    | Firebase Authentication |
-| Location Services | Android GPS API         |
-| Image Handling    | Base64 Encoding         |
-| IDE               | Android Studio          |
+| Category | Technology |
+|---------|-------------|
+| Platform | Android |
+| Programming Language | Java |
+| UI Design | XML |
+| Backend | Firebase Firestore |
+| Authentication | Firebase Authentication |
+| Location Services | Android GPS API |
+| Image Processing | Base64 Encoding |
+| IDE | Android Studio |
 
 ---
 
-## 🔐 Role-Based Access Control
+## 🔐 Role-Based Access
 
-| Role      | Permissions                 |
-| --------- | --------------------------- |
-| Citizen   | Report & track issues       |
-| Admin     | Validate and manage reports |
-| Authority | Resolve approved issues     |
+| Role | Permissions |
+|-----|-------------|
+| Citizen | Report and track issues |
+| Admin | Validate and manage complaints |
+| Authority | Resolve verified issues |
 
 ---
 
 ## 📊 Workflow
 
-1. Citizen reports an issue with image + location.
-2. Image metadata and GPS coordinates are verified.
-3. Admin validates authenticity.
-4. Duplicate detection checks existing complaints.
-5. Approved issues forwarded to authorities.
-6. Authority updates resolution progress.
-7. Citizen tracks status in real time.
+1. Citizen reports an issue with image and location  
+2. GPS metadata is verified  
+3. Admin reviews and validates the complaint  
+4. Duplicate detection checks existing reports  
+5. Verified issues are forwarded to authorities  
+6. Authorities update the resolution status  
+7. Citizens track progress in the application  
 
 ---
 
 ## 📱 Application Modules
 
-* User Authentication
-* Issue Reporting
-* Image Processing
-* Location Validation
-* Admin Dashboard
-* Authority Dashboard
-* Issue Status Tracking
+- User Authentication  
+- Issue Reporting  
+- Image Processing  
+- Location Validation  
+- Admin Dashboard  
+- Authority Dashboard  
+- Issue Status Tracking  
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Installation
 
 ### Prerequisites
 
-* Android Studio (Latest Version)
-* Java JDK 8+
-* Firebase Project
-* Android Device / Emulator
+- Android Studio  
+- Java JDK 8 or higher  
+- Firebase Project  
+- Android Device or Emulator  
+
+### Setup Steps
+
+1. Clone the repository
+2. Open the project in Android Studio
+3. Add Firebase configuration file inside:
+
+app/google-services.json
+
+4. Sync Gradle files
+5. Run the application
 
 ---
 
-### Steps
-
-1. Clone the repository:
-  
-2. Open project in **Android Studio**
-
-3. Connect Firebase:
-
-   * Add `google-services.json` inside:
-
-     ```
-     app/
-     ```
-
-4. Sync Gradle:
-
-```
-File → Sync Project with Gradle Files
-```
-
-5. Run the application:
-
-```
-Run ▶ app
-```
-
----
-
-## 🔥 Firebase Configuration
+## 🔥 Firebase Setup
 
 Enable the following services:
 
-* Firebase Authentication
-* Cloud Firestore Database
+- Firebase Authentication  
+- Cloud Firestore Database  
 
-Firestore collections example:
+Example Firestore collections:
 
-```
-users/
-issues/
-verified_issues/
-resolution_updates/
-```
+users  
+issues  
+verified_issues  
+resolution_updates  
+
 ---
 
 ## 🌍 Future Enhancements
 
-* AI-based issue prioritization
-* Push notifications
-* Government API integration
-* Analytics dashboard
-* Web admin panel
-* Multilingual support
+- Push notification system  
+- AI-based issue prioritization  
+- Government API integration  
+- Web admin dashboard  
+- Multilingual support  
+- Analytics and reporting system  
 
 ---
 
-## 🎓 Academic / Project Context
+## 👩‍💻 Developer
 
-This project was developed as a civic-technology solution demonstrating:
-
-* Mobile Application Development
-* Cloud Database Integration
-* Location-based Services
-* Role-based System Design
-* Smart Governance Concepts
-
----
-## 👨‍💻 Author
-**Swapnil Mukherjee**
-
+Vaishnavi Kidav
